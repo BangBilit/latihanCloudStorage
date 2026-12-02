@@ -25,7 +25,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-            binding = ActivityMainBinding.inflate(layoutInflater)
+        binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
@@ -50,6 +50,8 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, "Data tidak boleh kosong", Toast.LENGTH_SHORT).show()
             }
         }
+
+        readData(db)
     }
 
     fun tambahData(db: FirebaseFirestore, provinsi: String, ibukota: String) {
@@ -60,6 +62,25 @@ class MainActivity : AppCompatActivity() {
                 binding.etProvinsi.setText("")
                 binding.etIbukota.setText("")
                 Log.d("Firebase", dataBaru.provinsi + " Berhasil ditambahkan")
+                readData(db)
+            }
+            .addOnFailureListener {
+                Log.d("Firebase", it.message.toString())
+            }
+    }
+
+    fun readData(db: FirebaseFirestore) {
+        db.collection("tbProvinsi").get()
+            .addOnSuccessListener { result ->
+                dataProvinsi.clear()
+                for (item in result) {
+                    val itemdata = dtProvinsi(
+                        item.data["provinsi"].toString(),
+                        ibukota = item.data["ibukota"].toString()
+                    )
+                    dataProvinsi.add(itemdata)
+                }
+                lvAdapter.notifyDataSetChanged()
             }
             .addOnFailureListener {
                 Log.d("Firebase", it.message.toString())
