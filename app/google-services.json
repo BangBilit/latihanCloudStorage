@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "956453907516",
+    "project_id": "latihancloudstorage",
+    "storage_bucket": "latihancloudstorage.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:956453907516:android:efa4088dc37bbf5561e739",
+        "android_client_info": {
+          "package_name": "com.robert.latihancloudstorage"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA6IznfANQZ-cndM1M187-uew3vhr0IcQM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
