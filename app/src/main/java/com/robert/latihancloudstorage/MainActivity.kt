@@ -3,7 +3,7 @@ package com.robert.latihancloudstorage
 import android.R
 import android.os.Bundle
 import android.util.Log
-import android.widget.ArrayAdapter
+import android.widget.SimpleAdapter
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -19,8 +19,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     val db = Firebase.firestore
 
-    var dataProvinsi = ArrayList<dtProvinsi>()
-    lateinit var lvAdapter: ArrayAdapter<dtProvinsi>
+    var dataProvinsi: MutableList<Map<String, String>> = ArrayList()
+    lateinit var lvAdapter: SimpleAdapter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -34,10 +34,12 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        lvAdapter = ArrayAdapter(
+        lvAdapter = SimpleAdapter(
             this,
-            R.layout.simple_list_item_1,
-            dataProvinsi
+            dataProvinsi,
+            R.layout.simple_list_item_2,
+            arrayOf<String>("Pro", "Ibu"),
+            intArrayOf(R.id.text1, R.id.text2)
         )
         binding.lvData.adapter = lvAdapter
 
@@ -74,11 +76,10 @@ class MainActivity : AppCompatActivity() {
             .addOnSuccessListener { result ->
                 dataProvinsi.clear()
                 for (item in result) {
-                    val itemdata = dtProvinsi(
-                        item.data["provinsi"].toString(),
-                        ibukota = item.data["ibukota"].toString()
-                    )
-                    dataProvinsi.add(itemdata)
+                    val dt: MutableMap<String, String> = HashMap(2)
+                    dt["Pro"] = item.data["provinsi"].toString()
+                    dt["Ibu"] = item.data["ibukota"].toString()
+                    dataProvinsi.add(dt)
                 }
                 lvAdapter.notifyDataSetChanged()
             }
