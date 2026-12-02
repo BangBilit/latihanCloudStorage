@@ -53,17 +53,37 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        binding.lvData.setOnItemLongClickListener { parent, view, position, id ->
+            val namaProvinsi = dataProvinsi[position]["Pro"]
+            if (namaProvinsi != null) {
+                db.collection("tbProvinsi")
+                    .document(namaProvinsi)
+                    .delete()
+                    .addOnSuccessListener {
+                        Log.d("Firebase", "$namaProvinsi Berhasil dihapus")
+                        Toast.makeText(this, "$namaProvinsi Berhasil dihapus", Toast.LENGTH_SHORT).show()
+                        readData(db)
+                    }
+                    .addOnFailureListener {
+                        Log.w("Firebase", it.message.toString())
+                    }
+            }
+            true
+        }
+
         readData(db)
     }
 
     fun tambahData(db: FirebaseFirestore, provinsi: String, ibukota: String) {
         val dataBaru = dtProvinsi(provinsi, ibukota)
         db.collection("tbProvinsi")
-            .add(dataBaru)
+            .document(dataBaru.provinsi)
+            .set(dataBaru)
             .addOnSuccessListener {
                 binding.etProvinsi.setText("")
                 binding.etIbukota.setText("")
                 Log.d("Firebase", dataBaru.provinsi + " Berhasil ditambahkan")
+                Toast.makeText(this, "Berhasil ditambahkan", Toast.LENGTH_SHORT).show()
                 readData(db)
             }
             .addOnFailureListener {
